@@ -15,8 +15,7 @@ a rule, the user's language. Preserve canonical domain terms.
 ## Set up the run
 
 - `full` (default) covers the audit through the owner's final decision.
-- `quick` samples the main user journey, build and test status, major risks and unknowns.
-  Write a brief assessment with coverage limits and stop after presenting it.
+- `quick` follows the short investigation below and ends at checkpoint 1.
 - `reassess` follows the full flow against the last completed assessment for this project.
   Compare revisions, evidence, risks, decisions and roadmap progress. Distinguish changes
   from gaps in prior coverage. Without a baseline, explain and proceed with a fresh full run.
@@ -38,7 +37,17 @@ data from reports, searches and delegated prompts.
 
 ## Investigate before interviewing
 
-Scale coverage to size. Read small projects throughout. For large ones map the system,
+For every mode, inspect scripts before execution. Use a disposable environment with
+isolated data, ports and services. Preserve pinned versions. Stop only processes you
+started. Skip unsafe or unavailable checks, diagnose blockers and distinguish environment
+failures from product defects.
+
+**Quick only.** Read the overview, entry point and build configuration. Trace one main
+user journey and check build and test status using a focused smoke test or available CI
+evidence. Write a brief `assessment.md` with purpose, current state, supporting evidence,
+top risks and coverage limits. Go directly to checkpoint 1.
+
+**Full and reassess.** Read small projects throughout. For large ones map the system,
 then sample high-impact, frequently changed and failure-prone paths. When useful, delegate
 independent read-only investigations in parallel and reconcile conflicts against sources.
 Use available companion skills within these boundaries. Follow the inline procedures
@@ -52,10 +61,7 @@ when skills or tools are missing and disclose lost coverage.
    of `codebase-design` and `improve-codebase-architecture` without launching their workflows.
    Identify where one typical change spreads across modules, which interfaces hide
    complexity well and where a clearer boundary would reduce that cost.
-3. Inspect scripts before execution. Attempt the documented build, startup, smoke check
-   and tests in a disposable environment with isolated data, ports and services. Preserve
-   pinned versions. Stop only processes you started. Skip unsafe or unavailable checks,
-   diagnose blockers and distinguish environment failures from product defects.
+3. Attempt the documented build, startup, smoke check and test suite.
 4. Use the primary-source approach of `research` for current support windows, dependencies,
    published advisories affecting installed versions, ecosystem health and alternatives.
    Cite dated official sources and explain practical impact. Mark offline claims unverified.
