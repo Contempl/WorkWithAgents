@@ -1,0 +1,5 @@
+interface:
+  display_name: "Project Assessment"
+  short_description: "Audit a project and choose a development strategy"
+policy:
+  allow_implicit_invocation: false
